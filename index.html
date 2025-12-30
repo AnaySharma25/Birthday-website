@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Eshna ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff85a1;
+            --dark-pink: #ff4d6d;
+            --bg-color: #fff0f3;
+        }
+
+        body {
+            margin: 0; padding: 0; display: flex; justify-content: center;
+            align-items: center; min-height: 100vh; background-color: var(--bg-color);
+            font-family: 'Poppins', sans-serif; overflow: hidden; text-align: center;
+        }
+
+        .hearts-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+        .section { display: none; z-index: 5; flex-direction: column; align-items: center; width: 90%; max-width: 450px; }
+        #loader { display: flex; }
+
+        .heart-loader { font-size: 50px; animation: beat 1s infinite; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+        /* Countdown Style */
+        .timer { display: flex; gap: 10px; justify-content: center; margin-top: 20px; margin-bottom: 20px; }
+        .time-box { background: white; padding: 10px; border-radius: 10px; min-width: 60px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .time-box span { display: block; font-size: 20px; font-weight: bold; color: var(--dark-pink); }
+        .sub-msg { font-size: 0.95rem; color: #555; margin-top: 10px; font-style: italic; }
+
+        /* Cake Style */
+        .cake-container { cursor: pointer; position: relative; width: 200px; height: 200px; margin: 20px auto; }
+        .knife { 
+            position: absolute; top: -20px; right: -20px; font-size: 40px; 
+            transition: 0.5s; transform: rotate(-45deg); pointer-events: none;
+        }
+
+        /* Card Style */
+        .card {
+            background: white; padding: 25px; border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 2px solid var(--primary-pink);
+            transition: all 0.5s ease; cursor: pointer;
+        }
+        .gift-box { font-size: 70px; margin: 15px 0; }
+        .hidden-message { display: none; margin-top: 15px; font-family: 'Dancing Script', cursive; font-size: 1.2rem; color: #444; line-height: 1.6; animation: fadeIn 1s; }
+        
+        h1 { color: var(--dark-pink); font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-bottom: 5px; }
+        button {
+            background: var(--dark-pink); color: white; border: none; padding: 12px 25px;
+            border-radius: 25px; font-size: 1rem; cursor: pointer; margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <audio id="birthday-audio" loop>
+        <source src="C:\Users\HP\OneDrive\Documents\Desktop\Birthday\WhatsApp Audio 2025-12-29 at 7.45.33 PM.mpeg" type="audio/mpeg">
+    </audio>
+
+    <div class="hearts-container" id="hearts"></div>
+
+    <div id="loader" class="section">
+        <div class="heart-loader">💖</div>
+        <p>Wait a second, Eshna...</p>
+    </div>
+
+    <div id="countdown-section" class="section">
+        <h1>Your Special Day is Almost Here 💕</h1>
+        <div class="timer">
+            <div class="time-box"><span id="days">0</span>Days 💗</div>
+            <div class="time-box"><span id="hours">0</span>Hours🎁</div>
+            <div class="time-box"><span id="mins">0</span>Minutes🎂</div>
+            <div class="time-box"><span id="secs">0</span>Seconds⭐</div>
+        </div>
+        <p class="sub-msg">Just a little more... A small surprise for u Eshna ❤️</p>
+        <button id="btn-next-cake" style="display:none;" onclick="showCakeSection()">Open Surprise →</button>
+    </div>
+
+    <div id="cake-section" class="section">
+        <h1>Cake for Eshna! 🎂</h1>
+        <div class="cake-container" onclick="cutCake()">
+            <div class="knife" id="knife">🔪</div>
+            <div id="cake-display" style="font-size: 150px;">🎂</div>
+        </div>
+        <p id="cake-instruction">Tap on the cake to cut it, Eshna!</p>
+        <button id="btn-to-gift" style="display:none;" onclick="showCardSection()">Next →</button>
+    </div>
+
+    <div id="card-section" class="section">
+        <h1>Happy Birthday Eshna! 🎂✨</h1>
+        <div class="card" onclick="toggleGift()">
+            <div id="gift-icon" class="gift-box">🎁</div>
+            <p id="tap-text">Tap to open your card</p>
+            <div id="message" class="hidden-message">
+                Dearest Eshna,<br>
+                Happy birthday🎁🎂
+                May your day be full of happiness,good surprise,and nice memories.Starting the year with your birthday makes it even more
+                special. May this year bring you happiness,good health,peace,success,and lots of reason to smile. 
+                I hope your birthday is full of fun, magic, and everything that makes you smile! ❤️✨
+            </div>
+        </div>
+        <p style="margin-top:20px; font-weight: bold; color: var(--dark-pink);">Let's always stay like this... together, forever ♾️</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+        const audio = document.getElementById('birthday-audio');
+
+        // 1. Initial Loading
+        setTimeout(() => {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('countdown-section').style.display = 'flex';
+            startCountdown();
+        }, 2000);
+
+        // 2. Countdown Logic
+        function startCountdown() {
+            // Testing ke liye 5 seconds ka timer
+            const birthdayDate = new Date().getTime() + 5000; 
+
+            const timerIdx = setInterval(function() {
+                const now = new Date().getTime();
+                const diff = birthdayDate - now;
+
+                document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("mins").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("secs").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+
+                if (diff < 0) {
+                    clearInterval(timerIdx);
+                    document.getElementById("btn-next-cake").style.display = "block";
+                    document.querySelector('.sub-msg').innerText = "It's time! Click the button below! 🎉";
+                }
+            }, 1000);
+        }
+
+        // 3. Cake Section Transitions
+        function showCakeSection() {
+            document.getElementById('countdown-section').style.display = 'none';
+            document.getElementById('cake-section').style.display = 'flex';
+        }
+
+        function cutCake() {
+            const knife = document.getElementById('knife');
+            const cake = document.getElementById('cake-display');
+            knife.style.transform = "translate(-50px, 50px) rotate(-90deg)";
+            
+            setTimeout(() => {
+                cake.innerHTML = "🍰"; 
+                document.getElementById('cake-instruction').innerText = "Yayy! Happy Birthday Eshna! 🎉";
+                document.getElementById('btn-to-gift').style.display = "block";
+                launchConfetti();
+            }, 500);
+        }
+
+        // 4. Gift Section Transitions
+        function showCardSection() {
+            document.getElementById('cake-section').style.display = 'none';
+            document.getElementById('card-section').style.display = 'flex';
+            audio.play().catch(e => console.log("Music ready after interaction"));
+            launchConfetti();
+        }
+
+        let isOpen = false;
+        function toggleGift() {
+            const msg = document.getElementById('message');
+            const gift = document.getElementById('gift-icon');
+            const tapText = document.getElementById('tap-text');
+
+            if(!isOpen) {
+                msg.style.display = 'block';
+                gift.innerHTML = '💖';
+                tapText.innerText = 'Tap to close';
+                launchConfetti();
+                isOpen = true;
+            } else {
+                msg.style.display = 'none';
+                gift.innerHTML = '🎁';
+                tapText.innerText = 'Tap to open your card';
+                isOpen = false;
+            }
+        }
+
+        function launchConfetti() {
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#ff85a1', '#ff4d6d', '#fff'] });
+        }
+
+        // Background Hearts/Flowers
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.innerHTML = '🌸';
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '110vh';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.transition = 'transform 6s linear';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => { heart.style.transform = `translateY(-120vh) rotate(360deg)`; }, 100);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }, 400);
+    </script>
+</body>
+</html>
